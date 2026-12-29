@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SheetField: spreadsheets and live totals for Confluence</title>
+  <meta name="description" content="Spreadsheets with formulas, totals and version history on your Confluence Cloud pages. Runs on Atlassian Forge, with no data sent outside Atlassian." />
+  <link rel="icon" href="/sheetfield/icon.svg" type="image/svg+xml" />
+  <style>
+    :root { --bg:#0b0d12; --surface:#131722; --border:#232a3b; --text:#eef2f8; --muted:#9aa6be; --accent:#38bdf8; --green:#22c55e; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; padding:2.5rem 1.25rem 4rem; }
+    .wrap { max-width:860px; margin:0 auto; }
+    nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem 1.25rem; padding-bottom:1.5rem; border-bottom:1px solid var(--border); }
+    nav a { color:var(--muted); text-decoration:none; font-size:.92rem; margin-left:1.1rem; }
+    nav a:first-child { margin-left:0; } nav .home { font-weight:700; color:var(--text); letter-spacing:.06em; }
+    a { color:var(--accent); } a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+    h1 { font-size:clamp(1.9rem,4.5vw,2.8rem); line-height:1.14; margin:2.25rem 0 1rem; text-wrap:balance; }
+    h2 { font-size:1.35rem; line-height:1.3; margin:2.5rem 0 .75rem; } h3 { font-size:1.05rem; margin:1.4rem 0 .35rem; }
+    p, li { color:var(--muted); } p { margin-bottom:.9rem; max-width:68ch; } ul, ol { padding-left:1.25rem; margin-bottom:1rem; } li { margin-bottom:.35rem; max-width:66ch; }
+    strong, code, kbd { color:var(--text); } code, kbd { font-family:ui-monospace,Menlo,monospace; font-size:.88em; } kbd { border:1px solid var(--border); border-radius:4px; padding:.05rem .35rem; }
+    .lead { font-size:1.12rem; }
+    .cta { display:flex; flex-wrap:wrap; gap:.75rem; margin:1.5rem 0 2.25rem; }
+    .btn { text-decoration:none; font-weight:600; background:var(--accent); color:#05131c; padding:.7rem 1.15rem; border-radius:8px; font-size:.95rem; }
+    .btn.ghost { background:transparent; color:var(--text); border:1px solid var(--border); }
+    img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:10px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1.5rem 2rem; margin:1rem 0; } .grid h3 { margin-top:0; } .grid p { font-size:.95rem; margin:0; }
+    .scroll { overflow-x:auto; } table { width:100%; border-collapse:collapse; font-size:.92rem; } th, td { text-align:left; vertical-align:top; padding:.5rem .75rem .5rem 0; border-bottom:1px solid var(--border); color:var(--muted); } th { color:var(--text); }
+    footer { margin-top:3.5rem; padding-top:1.5rem; border-top:1px solid var(--border); font-size:.85rem; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:.75rem; } footer a { color:var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="home" href="/">NTHKIND</a>
+      <div><a href="/sheetfield/">SheetField</a><a href="/sheetfield/demo/">Demo</a><a href="/sheetfield/docs">Docs</a><a href="/sheetfield/privacy">Privacy</a><a href="/sheetfield/support">Support</a></div>
+    </nav>
+    <h1>Write the sentence once. Let the spreadsheet keep the number right.</h1>
+    <p class="lead">SheetField puts a real spreadsheet on your Confluence page, and lets any sentence quote its totals. Change a cell and the summary at the top of the page changes with it.</p>
+    <div class="cta"><a class="btn" href="/sheetfield/demo/">Try it in your browser</a><a class="btn ghost" href="/sheetfield/docs">Read the docs</a></div>
+    <a href="/sheetfield/demo/"><img src="/sheetfield/page.png" width="1840" height="900" alt="A Confluence-style page whose opening sentence quotes the budget, spend and remainder from the project budget sheet below it" /></a>
+    <h2>A proper spreadsheet, not a table with a sum</h2>
+    <p>64 functions, from <code>SUM</code> and <code>IF</code> to <code>SUMIFS</code> and <code>XLOOKUP</code>. Click cells to build a formula, drag to fill, copy straight from Excel. Write a column's formula once and every new row follows it.</p>
+    <img src="/sheetfield/formulas.png" width="1840" height="900" loading="lazy" alt="The SheetField editor with a SUMIF formula being written and the column it refers to outlined" />
+    <h2>Built around what goes wrong with spreadsheets on wikis</h2>
+    <div class="grid">
+      <div><h3>Work that stays put</h3><p>Every change saves by itself and the last 100 versions are kept, with who and when. If the connection drops, SheetField keeps trying and tells you.</p></div>
+      <div><h3>Two people, one sheet</h3><p>Edits to different cells are combined. If you both changed the same cell, you choose, and the other version stays available.</p></div>
+      <div><h3>Your numbers, your way</h3><p>Type 1.234,56 or 1,234.56. Decimal commas, day-first dates and 16 currencies work in typing, formulas and imports.</p></div>
+      <div><h3>Useful to readers too</h3><p>Anyone reading the page can sort and search without changing the sheet, and totals follow what they are looking at.</p></div>
+      <div><h3>Excel in and out</h3><p>Import .xlsx or .csv with formulas intact. Export real .xlsx files with formulas, not a picture of the results.</p></div>
+      <div><h3>PDF and Word exports</h3><p>Exported pages contain a normal Confluence table with the calculated values.</p></div>
+    </div>
+    <h2>Moving from another spreadsheet app?</h2>
+    <p>Try the demo with a sample .xlsx file first. After installation, drop each exported workbook into a SheetField macro. The import happens in your browser and lists anything it had to change.</p>
+    <h2>Your data stays with Atlassian</h2>
+    <p>SheetField runs entirely on Atlassian Forge. It has no servers of its own, contacts no outside address and cannot change your pages. It asks for two read permissions and its own storage. The <a href="/sheetfield/privacy">privacy page</a> says exactly what is stored.</p>
+    <h2>Pricing</h2>
+    <p>Free for sites with up to 10 users. Larger sites pay per user through the Atlassian Marketplace, on their existing Atlassian bill.</p>
+    <p>SheetField is awaiting Marketplace approval. <a href="mailto:support@nthkind.app?subject=SheetField%20launch%20notice&amp;body=Please%20email%20me%20once%20when%20SheetField%20is%20available.">Request one email when you can install it</a>. No workbook or account details needed.</p>
+    <footer>
+      <div>© 2026 Nthkind · SheetField for Confluence</div>
+      <div><a href="mailto:support@nthkind.app">support@nthkind.app</a></div>
+    </footer>
+  </div>
+</body>
+</html>

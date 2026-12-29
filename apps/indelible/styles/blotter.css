@@ -1,0 +1,3 @@
+/* Classes here start with .blotter- */
+.blotter-sheet{background:var(--blot);padding:var(--s3) var(--s4);border-radius:2px}
+.blotter-week{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:var(--s3) var(--s4)}

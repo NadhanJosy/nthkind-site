@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Indelible</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Plans your revision, quizzes you on what you are about to forget, and shows how ready you are.">
+<meta name="theme-color" content="#F1F4F6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 24.5 10.5A12 12 0 1 1 7.5 10.5Z' fill='%231F3FBF'/%3E%3C/svg%3E">
+<script>
+// The theme is remembered here too, so the first paint is already the right colour.
+try{var t=localStorage.getItem('indelible-theme')}catch(e){}
+if(t==='dark'||t!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark';
+</script>
+<link rel="preload" href="vendor/ubuntu-sans.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/today.css">
+<link rel="stylesheet" href="styles/quiz.css">
+<link rel="stylesheet" href="styles/cards.css">
+<link rel="stylesheet" href="styles/exams.css">
+<link rel="stylesheet" href="styles/blotter.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<noscript>Indelible needs JavaScript to run. It works entirely on this device.</noscript>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nthkind — n8n Workflow Rescue &amp; Hardening (£249 Flat)</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #131722;
+      --border: #232a3b;
+      --text: #eef2f8;
+      --muted: #9aa6be;
+      --accent: #38bdf8;
+      --accent-strong: #0ea5e9;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1.25rem 5rem;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 2.5rem; border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 700; letter-spacing: 0.04em; font-size: 1.05rem; }
+    .badge {
+      font-size: 0.78rem; color: var(--accent); border: 1px solid rgba(56,189,248,0.35);
+      background: rgba(56,189,248,0.08); padding: 0.25rem 0.65rem; border-radius: 999px;
+    }
+    .hero { padding: 3.25rem 0 2.5rem; }
+    h1 { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.12; margin-bottom: 1rem; letter-spacing: -0.02em; }
+    .lead { font-size: 1.15rem; color: var(--muted); max-width: 680px; margin-bottom: 2rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: center; }
+    .btn {
+      display: inline-block; text-decoration: none; font-weight: 600;
+      padding: 0.85rem 1.4rem; border-radius: 8px; font-size: 0.98rem;
+    }
+    .btn-primary { background: var(--accent); color: #05131c; }
+    .btn-primary:hover { background: var(--accent-strong); }
+    .btn-secondary { border: 1px solid var(--border); color: var(--text); background: var(--surface); }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-top: 1rem; }
+    section { margin-top: 3rem; }
+    h2 { font-size: 1.4rem; margin-bottom: 1rem; letter-spacing: -0.01em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.25rem;
+    }
+    .card h3 { font-size: 1.02rem; margin-bottom: 0.45rem; }
+    .card p { font-size: 0.93rem; color: var(--muted); }
+    .tag { display: inline-block; font-size: 0.74rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--ok); }
+    ul.check { list-style: none; display: grid; gap: 0.6rem; }
+    ul.check li::before { content: "✓ "; color: var(--ok); font-weight: 700; }
+    .pricing-box {
+      background: linear-gradient(180deg, #141c2c 0%, #101521 100%);
+      border: 1px solid rgba(56,189,248,0.4); border-radius: 12px; padding: 1.75rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem;
+    }
+    .price { font-size: 2.3rem; font-weight: 800; line-height: 1; }
+    .price span { font-size: 0.95rem; font-weight: 500; color: var(--muted); }
+    footer {
+      margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+      font-size: 0.85rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+    }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">NTHKIND // n8n RESCUE</div>
+      <span class="badge">Flat £249 · Verified Delivery</span>
+    </header>
+
+    <main>
+      <div class="hero">
+        <h1>Stop losing leads, burning AI tokens, and crashing Docker workers in n8n.</h1>
+        <p class="lead">
+          Send us your broken n8n workflow JSON and error logs. You get back a
+          <strong>production-hardened, importable <code>.json</code> workflow</strong> plus a
+          <strong>deterministic verification transcript</strong>—never a generic PDF audit.
+        </p>
+        <div class="cta-row">
+          <!-- Wire to approved Stripe / B2B payment link once ready -->
+          <a class="btn btn-primary" href="mailto:support@nthkind.app?subject=n8n%20Workflow%20Rescue%20(%C2%A3249)">Book a £249 Rescue</a>
+          <a class="btn btn-secondary" href="#patterns">See Proof Patterns</a>
+        </div>
+        <p class="meta">Flat £249 per workflow · Transparent AI-assisted engineering with deterministic verification.</p>
+      </div>
+
+      <section id="patterns">
+        <h2>3 Production Fires We Fix Every Week</h2>
+        <div class="grid">
+          <div class="card">
+            <span class="tag">PATTERN 01</span>
+            <h3>Runaway AI Agent Token Burn</h3>
+            <p>Unbounded LangChain loops, missing <code>maxTokens</code>/<code>maxIterations</code>, unvalidated prompts, and silent LLM timeouts. Hardened with strict caps, input guards, and DLQ human fallback.</p>
+          </div>
+          <div class="card">
+            <span class="tag">PATTERN 02</span>
+            <h3>Duplicate Webhook Writes</h3>
+            <p>Stripe/CRM webhooks creating duplicate deals and double-emailing buyers on retries. Hardened with Postgres <code>ON CONFLICT</code> idempotency locks, upsert semantics, and authenticated responses.</p>
+          </div>
+          <div class="card">
+            <span class="tag">PATTERN 03</span>
+            <h3>HTTP 429 Bans &amp; Docker OOM</h3>
+            <p>Nightly syncs running <code>SELECT *</code> and blasting APIs until the worker crashes. Hardened with bounded SQL pagination, <code>SplitInBatches</code>, rate pacing, retry backoff, and failed-row DLQ.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>What You Actually Receive</h2>
+        <div class="card">
+          <ul class="check">
+            <li><strong>Importable hardened <code>.json</code> workflow</strong> with zero credential exposure (you re-bind your own n8n credentials on import).</li>
+            <li><strong>Deterministic verification transcript</strong> proving timeout, retry, idempotency, batching, and error-branch invariants pass.</li>
+            <li><strong>Exact diff &amp; rollback notes</strong> explaining every node changed and why.</li>
+            <li><strong>48-hour post-import check-in</strong> if any edge case surfaces in your live instance.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <div class="pricing-box">
+          <div>
+            <h2>Emergency Single-Workflow Rescue</h2>
+            <p style="color: var(--muted); max-width: 480px;">
+              Send a sanitized workflow export + error log to <strong>support@nthkind.app</strong> for a free 5-minute feasibility check before paying.
+            </p>
+          </div>
+          <div style="text-align: right;">
+            <div class="price">£249 <span>flat</span></div>
+            <div style="margin-top: 0.75rem;">
+              <a class="btn btn-primary" href="mailto:support@nthkind.app?subject=n8n%20Workflow%20Rescue%20(%C2%A3249)">Start Rescue →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>© 2026 Nthkind · Autonomous AI-assisted software engineering</div>
+      <div><a href="mailto:support@nthkind.app">support@nthkind.app</a> · <a href="https://nthkind.app">nthkind.app</a></div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SignOff for Confluence — Native Page Approvals &amp; Audit Trail (Runs on Atlassian)</title>
+  <style>
+    :root { --bg:#0b0f17; --card:#131a27; --border:#243047; --text:#f1f5f9; --muted:#94a3b8; --blue:#3b82f6; --green:#22c55e; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; padding:2rem 1.25rem 4rem; }
+    .wrap { max-width:860px; margin:0 auto; }
+    header { display:flex; justify-content:space-between; align-items:center; padding-bottom:2rem; border-bottom:1px solid var(--border); }
+    .badge { font-size:.78rem; color:var(--green); border:1px solid rgba(34,197,94,.4); background:rgba(34,197,94,.08); padding:.25rem .65rem; border-radius:999px; }
+    h1 { font-size:clamp(2rem,4vw,2.9rem); line-height:1.12; margin:2.5rem 0 1rem; }
+    .lead { font-size:1.12rem; color:var(--muted); max-width:680px; margin-bottom:2rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem; margin:2rem 0; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1.25rem; }
+    .card h3 { margin-bottom:.45rem; font-size:1.02rem; }
+    .card p { font-size:.93rem; color:var(--muted); }
+    .pricing { background:var(--card); border:1px solid var(--blue); border-radius:12px; padding:1.5rem; margin-top:2rem; }
+    footer { margin-top:3.5rem; padding-top:1.5rem; border-top:1px solid var(--border); font-size:.85rem; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+    a { color:#60a5fa; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <strong>SignOff by Nthkind</strong>
+      <span class="badge">Confluence Cloud · Atlassian Forge</span>
+    </header>
+    <h1>Review a specific version of a Confluence page.</h1>
+    <p class="lead">
+      SignOff keeps review notes and decisions in Forge storage for your Confluence site.
+    </p>
+    <div class="grid">
+      <div class="card">
+        <h3>Automatic Version-Drift Detection</h3>
+        <p>When you open SignOff, it checks the current page version. If the page has changed since review began, you can start a new review and keep the earlier decisions.</p>
+      </div>
+      <div class="card">
+        <h3>Multi-Reviewer Quorum</h3>
+        <p>A page editor sets the number of approvals needed. Anyone who can read the page can vote once per review, including the requester.</p>
+      </div>
+      <div class="card">
+        <h3>Copy the decision history as CSV</h3>
+        <p>Every request, approval, and rejection is stamped with actor account ID, exact Confluence page version, and ISO timestamp.</p>
+      </div>
+    </div>
+    <div class="pricing">
+      <h2>Simple Transparent Pricing (Atlassian Marketplace)</h2>
+      <p style="color:var(--muted); margin-top:.5rem;">
+        <strong>Free</strong> for teams up to 10 users · <strong>$0.65 / user / month</strong> for 11–100 users.
+      </p>
+    </div>
+    <footer>
+      <div>© 2026 Nthkind</div>
+      <div><a href="./privacy.html">Privacy &amp; Security</a> · <a href="./support.html">Support</a> · <a href="mailto:support@nthkind.app">support@nthkind.app</a></div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MailForge — Reviewer Testing Walkthrough</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #141414; color: #f8fafc; min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; padding: 20px;
+    }
+    .player {
+      width: 100%; max-width: 980px; background: #1e1e1e;
+      border: 1px solid #333; border-radius: 12px; overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.55);
+    }
+    .top {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 18px; background: #262626; border-bottom: 1px solid #333;
+      font-size: 13px;
+    }
+    .badge { background: rgba(13,153,255,0.18); color: #38bdf8; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .stage {
+      display: grid; grid-template-columns: 1fr 440px; gap: 20px;
+      padding: 20px; min-height: 520px; background: #181818;
+    }
+    @media (max-width: 820px) { .stage { grid-template-columns: 1fr; } }
+    .canvas-pane {
+      background: #222; border: 1px solid #333; border-radius: 8px; padding: 18px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .frame-box {
+      background: #f8fafc; color: #0f172a; border-radius: 8px; padding: 20px;
+      border: 2px solid transparent; transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .frame-box.selected { border-color: #0d99ff; box-shadow: 0 0 0 3px rgba(13,153,255,0.25); }
+    .frame-tag { font-size: 11px; color: #0d99ff; font-weight: 600; margin-bottom: 8px; }
+    .plugin-win {
+      background: #1e1e1e; border: 1px solid #3c3c3c; border-radius: 10px;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .p-head { display:flex; justify-content:space-between; align-items:center; padding:10px 14px; border-bottom:1px solid #3c3c3c; font-size:12px; font-weight:600; }
+    .p-ctrl { padding:10px 14px; border-bottom:1px solid #3c3c3c; display:flex; justify-content:space-between; align-items:center; gap:8px; background:#252525; font-size:11px; }
+    .p-btn { background:#0d99ff; color:#fff; border:none; border-radius:6px; padding:6px 12px; font-size:11px; font-weight:600; cursor:pointer; }
+    .p-tabs { display:flex; gap:4px; padding:8px 14px; }
+    .p-tab { padding:4px 10px; border-radius:5px; font-size:11px; color:#94a3b8; cursor:pointer; background:#2c2c2c; }
+    .p-tab.active { background:#3c3c3c; color:#fff; }
+    pre {
+      flex:1; margin:0 14px 12px; padding:10px; background:#121212; color:#cbd5e1;
+      border:1px solid #333; border-radius:6px; font-size:10.5px; line-height:1.45;
+      overflow:auto; max-height:310px; white-space:pre-wrap;
+    }
+    .preview-box {
+      flex:1; margin:0 14px 12px; padding:16px; background:#ffffff; color:#0f172a;
+      border-radius:6px; display:none; font-size:12px;
+    }
+    .timeline {
+      padding: 12px 18px; background: #262626; border-top: 1px solid #333;
+      display: flex; align-items: center; gap: 14px; font-size: 12px;
+    }
+    .bar-wrap { flex:1; height: 6px; background:#3c3c3c; border-radius:999px; overflow:hidden; }
+    .bar-fill { height:100%; width:0%; background:#0d99ff; transition:width 0.3s linear; }
+    .caption { margin-top: 12px; font-size: 13px; color: #94a3b8; max-width: 980px; width: 100%; }
+  </style>
+</head>
+<body>
+  <div class="player">
+    <div class="top">
+      <div><strong>MailForge — Figma Plugin Testing Walkthrough</strong> <span style="color:#94a3b8;">(No sign-in required for free tier; optional Polar.sh Pro key)</span></div>
+      <span id="stepBadge" class="badge">Step 1 / 4 · Select Frame</span>
+    </div>
+
+    <div class="stage">
+      <div class="canvas-pane">
+        <div style="font-size:11px; color:#94a3b8;">FIGMA CANVAS — AUTO-LAYOUT EMAIL FRAME</div>
+        <div id="frameBox" class="frame-box selected">
+          <div class="frame-tag">Frame: Welcome Newsletter (600px)</div>
+          <div style="background:#ffffff; padding:18px; border-radius:6px; border:1px solid #e2e8f0;">
+            <h2 style="font-size:20px; margin-bottom:8px;">Welcome to Nthkind</h2>
+            <p style="font-size:13px; color:#475569; margin-bottom:14px;">Your clean, Outlook-safe responsive email compiled directly from Figma Auto-Layout frames.</p>
+            <div style="display:inline-block; background:#0ea5e9; color:#fff; padding:9px 18px; border-radius:6px; font-size:13px; font-weight:600;">Get Started</div>
+          </div>
+        </div>
+        <div style="font-size:11px; color:#94a3b8; line-height:1.5;">
+          <strong>Reviewer Notes:</strong><br/>
+          1. Select any top-level Frame in Figma.<br/>
+          2. Run <em>MailForge</em> and click <strong>Export Frame</strong>.<br/>
+          3. Inspect clean <strong>MJML</strong>, <strong>Outlook HTML</strong> (MSO + VML buttons), and <strong>Preview</strong>.<br/>
+          4. Zero design data leaves Figma. Optional Pro license validation calls <code>https://api.polar.sh</code> only when a user clicks Activate.
+        </div>
+      </div>
+
+      <div class="plugin-win">
+        <div class="p-head">
+          <span>MailForge</span>
+          <span style="font-size:11px; color:#38bdf8;">Free · 2 left</span>
+        </div>
+        <div class="p-ctrl">
+          <span id="selText">Selected: <strong>Welcome Newsletter</strong></span>
+          <button class="p-btn" onclick="goStep(1)">Export Frame</button>
+        </div>
+        <div class="p-tabs">
+          <div id="t-mjml" class="p-tab active" onclick="goStep(1)">MJML</div>
+          <div id="t-html" class="p-tab" onclick="goStep(2)">Outlook HTML</div>
+          <div id="t-prev" class="p-tab" onclick="goStep(3)">Preview</div>
+        </div>
+        <pre id="codeView">Select a frame and click Export Frame...</pre>
+        <div id="prevView" class="preview-box">
+          <div style="border:1px solid #e2e8f0; border-radius:6px; padding:16px;">
+            <h3 style="margin-bottom:6px;">Welcome to Nthkind</h3>
+            <p style="color:#475569; margin-bottom:12px;">Your clean, Outlook-safe responsive email compiled directly from Figma Auto-Layout frames.</p>
+            <span style="display:inline-block; background:#0ea5e9; color:#fff; padding:8px 16px; border-radius:6px; font-weight:600;">Get Started</span>
+          </div>
+          <p style="text-align:center; font-size:10px; color:#94a3b8; margin-top:10px;">Exported with MailForge by Nthkind</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <button id="playBtn" class="p-btn" onclick="togglePlay()">Pause</button>
+      <div class="bar-wrap"><div id="barFill" class="bar-fill"></div></div>
+      <span id="timerText" style="color:#94a3b8; font-variant-numeric:tabular-nums;">0:00 / 0:16</span>
+    </div>
+  </div>
+  <div class="caption">Support: <a href="mailto:support@nthkind.app" style="color:#38bdf8;">support@nthkind.app</a> · Product page: <a href="https://nthkind.app/mailforge/" style="color:#38bdf8;">https://nthkind.app/mailforge/</a></div>
+
+  <script>
+    const MJML = `<mjml>\n  <mj-head>\n    <mj-title>Welcome Newsletter</mj-title>\n  </mj-head>\n  <mj-body background-color="#f8fafc" width="600px">\n    <mj-section background-color="#ffffff" padding="20px 24px">\n      <mj-column>\n        <mj-text font-size="22px" font-weight="700">Welcome to Nthkind</mj-text>\n        <mj-text font-size="14px" color="#475569">Your clean, Outlook-safe responsive email...</mj-text>\n        <mj-button background-color="#0ea5e9" border-radius="6px">Get Started</mj-button>\n      </mj-column>\n    </mj-section>\n  </mj-body>\n</mjml>`;
+    const HTML = `<!DOCTYPE html>\n<html xmlns:v="urn:schemas-microsoft-com:vml">\n<body>\n  <!--[if mso]><table width="600"><tr><td><![endif]-->\n  <table role="presentation" style="max-width:600px;background:#fff;">\n    <tr><td><h2>Welcome to Nthkind</h2></td></tr>\n    <tr><td>\n      <!--[if mso]><v:roundrect fillcolor="#0ea5e9">Get Started</v:roundrect><![endif]-->\n      <!--[if !mso]><!--><a style="background:#0ea5e9;color:#fff;">Get Started</a><!--<![endif]-->\n    </td></tr>\n  </table>\n  <!--[if mso]></td></tr></table><![endif]-->\n</body>\n</html>`;
+
+    let step = 0, playing = true, secs = 0;
+    function setTab(id) {
+      ['t-mjml','t-html','t-prev'].forEach(k => document.getElementById(k).classList.toggle('active', k === id));
+    }
+    function goStep(s) {
+      step = s;
+      const badge = document.getElementById('stepBadge');
+      const code = document.getElementById('codeView');
+      const prev = document.getElementById('prevView');
+      if (s === 0) {
+        badge.textContent = 'Step 1 / 4 · Select Frame';
+        setTab('t-mjml'); code.style.display = 'block'; prev.style.display = 'none';
+        code.textContent = 'Frame "Welcome Newsletter" selected.\nClick Export Frame to compile MJML + Outlook HTML...';
+      } else if (s === 1) {
+        badge.textContent = 'Step 2 / 4 · Export Clean MJML';
+        setTab('t-mjml'); code.style.display = 'block'; prev.style.display = 'none';
+        code.textContent = MJML;
+      } else if (s === 2) {
+        badge.textContent = 'Step 3 / 4 · Outlook MSO + VML HTML';
+        setTab('t-html'); code.style.display = 'block'; prev.style.display = 'none';
+        code.textContent = HTML;
+      } else {
+        badge.textContent = 'Step 4 / 4 · Live Email Preview';
+        setTab('t-prev'); code.style.display = 'none'; prev.style.display = 'block';
+      }
+    }
+    function togglePlay() {
+      playing = !playing;
+      document.getElementById('playBtn').textContent = playing ? 'Pause' : 'Play';
+    }
+    goStep(0);
+    setInterval(() => {
+      if (!playing) return;
+      secs = (secs + 1) % 16;
+      document.getElementById('barFill').style.width = ((secs / 15) * 100) + '%';
+      document.getElementById('timerText').textContent = '0:' + String(secs).padStart(2, '0') + ' / 0:16';
+      goStep(Math.floor(secs / 4));
+    }, 1000);
+  </script>
+</body>
+</html>

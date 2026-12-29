@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SheetField docs</title>
+  <meta name="description" content="How to add a sheet to a Confluence page, write formulas, quote totals in a sentence, and import from Excel." />
+  <link rel="icon" href="/sheetfield/icon.svg" type="image/svg+xml" />
+  <style>
+    :root { --bg:#0b0d12; --surface:#131722; --border:#232a3b; --text:#eef2f8; --muted:#9aa6be; --accent:#38bdf8; --green:#22c55e; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; padding:2.5rem 1.25rem 4rem; }
+    .wrap { max-width:860px; margin:0 auto; }
+    nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem 1.25rem; padding-bottom:1.5rem; border-bottom:1px solid var(--border); }
+    nav a { color:var(--muted); text-decoration:none; font-size:.92rem; margin-left:1.1rem; }
+    nav a:first-child { margin-left:0; } nav .home { font-weight:700; color:var(--text); letter-spacing:.06em; }
+    a { color:var(--accent); } a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+    h1 { font-size:clamp(1.9rem,4.5vw,2.8rem); line-height:1.14; margin:2.25rem 0 1rem; text-wrap:balance; }
+    h2 { font-size:1.35rem; line-height:1.3; margin:2.5rem 0 .75rem; } h3 { font-size:1.05rem; margin:1.4rem 0 .35rem; }
+    p, li { color:var(--muted); } p { margin-bottom:.9rem; max-width:68ch; } ul, ol { padding-left:1.25rem; margin-bottom:1rem; } li { margin-bottom:.35rem; max-width:66ch; }
+    strong, code, kbd { color:var(--text); } code, kbd { font-family:ui-monospace,Menlo,monospace; font-size:.88em; } kbd { border:1px solid var(--border); border-radius:4px; padding:.05rem .35rem; }
+    .lead { font-size:1.12rem; }
+    .cta { display:flex; flex-wrap:wrap; gap:.75rem; margin:1.5rem 0 2.25rem; }
+    .btn { text-decoration:none; font-weight:600; background:var(--accent); color:#05131c; padding:.7rem 1.15rem; border-radius:8px; font-size:.95rem; }
+    .btn.ghost { background:transparent; color:var(--text); border:1px solid var(--border); }
+    img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:10px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1.5rem 2rem; margin:1rem 0; } .grid h3 { margin-top:0; } .grid p { font-size:.95rem; margin:0; }
+    .scroll { overflow-x:auto; } table { width:100%; border-collapse:collapse; font-size:.92rem; } th, td { text-align:left; vertical-align:top; padding:.5rem .75rem .5rem 0; border-bottom:1px solid var(--border); color:var(--muted); } th { color:var(--text); }
+    footer { margin-top:3.5rem; padding-top:1.5rem; border-top:1px solid var(--border); font-size:.85rem; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:.75rem; } footer a { color:var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="home" href="/">NTHKIND</a>
+      <div><a href="/sheetfield/">SheetField</a><a href="/sheetfield/demo/">Demo</a><a href="/sheetfield/docs">Docs</a><a href="/sheetfield/privacy">Privacy</a><a href="/sheetfield/support">Support</a></div>
+    </nav>
+    <h1>SheetField docs</h1>
+    <h2>Add a sheet</h2>
+    <ol><li>Edit a Confluence page and type <code>/sheetfield</code>. Choose <strong>SheetField spreadsheet</strong>.</li><li>Pick a template, import a file, or start blank.</li><li>Fill it in and press <strong>Done</strong>, then publish the page.</li></ol>
+    <p>Afterwards anyone who can edit the page can press <strong>Edit sheet</strong> on the published page. There is no need to edit the page itself.</p>
+    <h2>Quote a total in a sentence</h2>
+    <ol><li>In the sheet, open <strong>Values</strong> and add a value, such as <code>=SUM(C:C)</code> named “Budget”.</li><li>In your text, type <code>/sheetfield value</code>, then choose the sheet and the value.</li></ol>
+    <p>To quote a sheet from another page, open <strong>Values</strong> there, press <strong>Copy sheet reference</strong> and paste it into the macro. Readers see the number only if they may see the page it comes from.</p>
+    <h2>Formulas</h2>
+    <p>Start with <code>=</code>. Click or drag over cells to insert references, or type them: <code>A1</code>, <code>A1:B9</code>, <code>C:C</code>, and <code>$A$1</code> to pin one in place (<kbd>F4</kbd> switches it). Named values work by name: <code>=Budget-Spent</code>. If your language uses a decimal comma, separate arguments with semicolons: <code>=ROUND(A1*1,2;0)</code>.</p>
+    <p><strong>Formula for every row.</strong> In a column's settings, write the formula as it should read in row 1. It fills every row that has something in it. A cell you type into keeps its own content.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Function</th><th>Takes</th><th>Does</th></tr></thead>
+      <tbody>
+        <tr><td><code>SUM</code></td><td>number or range, …</td><td>Adds numbers</td></tr>
+        <tr><td><code>AVERAGE</code></td><td>number or range, …</td><td>Average of the numbers</td></tr>
+        <tr><td><code>MIN</code></td><td>number or range, …</td><td>Smallest number</td></tr>
+        <tr><td><code>MAX</code></td><td>number or range, …</td><td>Largest number</td></tr>
+        <tr><td><code>MEDIAN</code></td><td>number or range, …</td><td>Middle value</td></tr>
+        <tr><td><code>STDEV</code></td><td>number or range, …</td><td>Standard deviation of a sample</td></tr>
+        <tr><td><code>PRODUCT</code></td><td>number or range, …</td><td>Multiplies numbers</td></tr>
+        <tr><td><code>LARGE</code></td><td>range, k</td><td>k-th largest number</td></tr>
+        <tr><td><code>SMALL</code></td><td>range, k</td><td>k-th smallest number</td></tr>
+        <tr><td><code>COUNT</code></td><td>range, …</td><td>How many cells hold numbers</td></tr>
+        <tr><td><code>COUNTA</code></td><td>range, …</td><td>How many cells are not empty</td></tr>
+        <tr><td><code>COUNTBLANK</code></td><td>range</td><td>How many cells are empty</td></tr>
+        <tr><td><code>SUMIF</code></td><td>range, condition, [sum range]</td><td>Adds the cells that match</td></tr>
+        <tr><td><code>SUMIFS</code></td><td>sum range, range, condition, …</td><td>Adds cells matching every condition</td></tr>
+        <tr><td><code>COUNTIF</code></td><td>range, condition</td><td>Counts the cells that match</td></tr>
+        <tr><td><code>COUNTIFS</code></td><td>range, condition, …</td><td>Counts rows matching every condition</td></tr>
+        <tr><td><code>AVERAGEIF</code></td><td>range, condition, [average range]</td><td>Averages the cells that match</td></tr>
+        <tr><td><code>SUMPRODUCT</code></td><td>range, range, …</td><td>Multiplies ranges row by row, then adds</td></tr>
+        <tr><td><code>IF</code></td><td>condition, if true, [if false]</td><td>Chooses between two results</td></tr>
+        <tr><td><code>IFS</code></td><td>condition, result, …</td><td>First result whose condition is true</td></tr>
+        <tr><td><code>SWITCH</code></td><td>value, match, result, …, [default]</td><td>Picks the result for a value</td></tr>
+        <tr><td><code>IFERROR</code></td><td>value, if error</td><td>Replaces an error</td></tr>
+        <tr><td><code>AND</code></td><td>condition, …</td><td>TRUE when every condition is true</td></tr>
+        <tr><td><code>OR</code></td><td>condition, …</td><td>TRUE when any condition is true</td></tr>
+        <tr><td><code>NOT</code></td><td>condition</td><td>Reverses TRUE and FALSE</td></tr>
+        <tr><td><code>ISBLANK</code></td><td>cell</td><td>TRUE when the cell is empty</td></tr>
+        <tr><td><code>ISNUMBER</code></td><td>value</td><td>TRUE for a number</td></tr>
+        <tr><td><code>ISERROR</code></td><td>value</td><td>TRUE for an error</td></tr>
+        <tr><td><code>ROUND</code></td><td>number, [digits]</td><td>Rounds to a number of digits</td></tr>
+        <tr><td><code>ROUNDUP</code></td><td>number, [digits]</td><td>Rounds away from zero</td></tr>
+        <tr><td><code>ROUNDDOWN</code></td><td>number, [digits]</td><td>Rounds toward zero</td></tr>
+        <tr><td><code>INT</code></td><td>number</td><td>Rounds down to a whole number</td></tr>
+        <tr><td><code>ABS</code></td><td>number</td><td>Removes the sign</td></tr>
+        <tr><td><code>SQRT</code></td><td>number</td><td>Square root</td></tr>
+        <tr><td><code>POWER</code></td><td>number, power</td><td>Raises to a power</td></tr>
+        <tr><td><code>MOD</code></td><td>number, divisor</td><td>Remainder of a division</td></tr>
+        <tr><td><code>CEILING</code></td><td>number, [multiple]</td><td>Rounds up to a multiple</td></tr>
+        <tr><td><code>FLOOR</code></td><td>number, [multiple]</td><td>Rounds down to a multiple</td></tr>
+        <tr><td><code>CONCAT</code></td><td>text, …</td><td>Joins text</td></tr>
+        <tr><td><code>TEXTJOIN</code></td><td>separator, skip empty, text, …</td><td>Joins text with a separator</td></tr>
+        <tr><td><code>LEFT</code></td><td>text, [count]</td><td>First characters</td></tr>
+        <tr><td><code>RIGHT</code></td><td>text, [count]</td><td>Last characters</td></tr>
+        <tr><td><code>MID</code></td><td>text, start, count</td><td>Characters from the middle</td></tr>
+        <tr><td><code>LEN</code></td><td>text</td><td>Number of characters</td></tr>
+        <tr><td><code>TRIM</code></td><td>text</td><td>Removes extra spaces</td></tr>
+        <tr><td><code>UPPER</code></td><td>text</td><td>CAPITALS</td></tr>
+        <tr><td><code>LOWER</code></td><td>text</td><td>small letters</td></tr>
+        <tr><td><code>SUBSTITUTE</code></td><td>text, find, replace with</td><td>Replaces text</td></tr>
+        <tr><td><code>VALUE</code></td><td>text</td><td>Turns text into a number</td></tr>
+        <tr><td><code>VLOOKUP</code></td><td>value, range, column number, [approximate]</td><td>Finds a row and returns one of its cells</td></tr>
+        <tr><td><code>XLOOKUP</code></td><td>value, search range, result range, [if missing]</td><td>Finds a value and returns the matching cell</td></tr>
+        <tr><td><code>MATCH</code></td><td>value, range, [match type]</td><td>Position of a value in a range</td></tr>
+        <tr><td><code>INDEX</code></td><td>range, row, [column]</td><td>The cell at a position in a range</td></tr>
+        <tr><td><code>TODAY</code></td><td>nothing</td><td>Today’s date</td></tr>
+        <tr><td><code>DATE</code></td><td>year, month, day</td><td>Builds a date</td></tr>
+        <tr><td><code>YEAR</code></td><td>date</td><td>Year of a date</td></tr>
+        <tr><td><code>MONTH</code></td><td>date</td><td>Month of a date, 1–12</td></tr>
+        <tr><td><code>DAY</code></td><td>date</td><td>Day of the month</td></tr>
+        <tr><td><code>WEEKDAY</code></td><td>date, [type]</td><td>Day of the week</td></tr>
+        <tr><td><code>DAYS</code></td><td>end, start</td><td>Days between two dates</td></tr>
+        <tr><td><code>EDATE</code></td><td>date, months</td><td>Same day some months later</td></tr>
+        <tr><td><code>EOMONTH</code></td><td>date, months</td><td>Last day of a month</td></tr>
+        <tr><td><code>NETWORKDAYS</code></td><td>start, end, [holidays]</td><td>Working days between two dates, inclusive</td></tr>
+        <tr><td><code>WORKDAY</code></td><td>start, days, [holidays]</td><td>Date some working days later</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:1rem">Also accepted: <code>AVG</code> for <code>AVERAGE</code>, <code>CONCATENATE</code> for <code>CONCAT</code>, <code>STDEV.S</code> for <code>STDEV</code>.</p>
+    <h2>When a cell shows an error</h2>
+    <div class="scroll"><table><tbody>
+      <tr><td><code>#CYCLE!</code></td><td>The formula depends on itself, directly or through other cells.</td></tr>
+      <tr><td><code>#REF!</code></td><td>It pointed at a cell that has been deleted.</td></tr>
+      <tr><td><code>#NAME?</code></td><td>A function or value name is not known. Check the spelling.</td></tr>
+      <tr><td><code>#VALUE!</code></td><td>Text was used where a number is needed.</td></tr>
+      <tr><td><code>#DIV/0!</code></td><td>Division by zero or by an empty cell.</td></tr>
+      <tr><td><code>#N/A</code></td><td>A lookup found nothing.</td></tr>
+      <tr><td><code>#NUM!</code></td><td>The number is too large or impossible.</td></tr>
+      <tr><td><code>#ERROR!</code></td><td>The formula could not be read. Select the cell to see why.</td></tr>
+    </tbody></table></div>
+    <h2>Keyboard</h2>
+    <div class="scroll"><table><tbody>
+      <tr><td><kbd>Enter</kbd> or <kbd>F2</kbd></td><td>Edit the cell. <kbd>Esc</kbd> puts the old content back.</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + arrow</td><td>Jump to the end of a block. Add <kbd>Shift</kbd> to select.</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>D</kbd> / <kbd>R</kbd></td><td>Fill down / right</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Y</kbd></td><td>Undo / redo</td></tr>
+      <tr><td><kbd>Alt</kbd> + <kbd>↓</kbd></td><td>Open the dropdown or calendar</td></tr>
+      <tr><td><kbd>Alt</kbd> + <kbd>Enter</kbd></td><td>New line inside a cell</td></tr>
+      <tr><td><kbd>Esc</kbd>, then <kbd>Tab</kbd></td><td>Leave the grid and move on to the buttons</td></tr>
+    </tbody></table></div>
+    <p>On a Mac use <kbd>⌘</kbd> instead of <kbd>Ctrl</kbd>.</p>
+    <h2>Import and export</h2>
+    <p>Import .xlsx, .csv, .tsv or .txt files up to 10 MB, from the template screen or the ⋯ menu. A workbook with several tabs asks which one you want. Formulas SheetField does not know are replaced by their last value and listed before you import. Export to .xlsx or .csv from the page or the editor.</p>
+    <h2>History</h2>
+    <p><strong>History</strong> keeps the last 100 versions. Changes one person makes within five minutes count as one version. Restoring a version adds a new one, so nothing after it is lost.</p>
+    <h2>Copied pages</h2>
+    <p>Copy a page and its sheet is copied too, the first time someone who can edit the copy opens it. Editing the copy never changes the original.</p>
+    <h2>Limits</h2>
+    <ul><li>1,000 rows, 52 columns and 8,000 filled cells per sheet</li><li>200 KB of content per sheet, 5,000 characters per cell</li><li>12 headline values per sheet</li></ul>
+    <p>SheetField does not make charts or pivot tables, and a formula cannot refer to another sheet. Colleagues' edits are merged when you save, not shown as they type.</p>
+    <footer>
+      <div>© 2026 Nthkind · SheetField for Confluence</div>
+      <div><a href="mailto:support@nthkind.app">support@nthkind.app</a></div>
+    </footer>
+  </div>
+</body>
+</html>
